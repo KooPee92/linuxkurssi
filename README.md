@@ -87,6 +87,8 @@ Tested application version rollback and restoration.
 
 **Files:** [Week 5](week5/)
 
+**Technical Documentation:** [Week 5 README](week5/README.md)
+
 ## Version Control
 
 I use Git and GitHub to track the development of my assignments.
