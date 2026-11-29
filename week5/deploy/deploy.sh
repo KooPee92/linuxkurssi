@@ -249,8 +249,6 @@ rollback() {
             rm -f "$CURRENT"
         fi
 
-        cp -p "$BACKUP/nginx.conf" "$NGINX"
-        cp -p "$BACKUP/limits.conf" "$LIMITS"
         cp -p "$BACKUP/service.conf" "$SERVICE"
 
         if [ -f "$BACKUP/version.env" ]; then
@@ -266,12 +264,6 @@ rollback() {
         else
             echo "CRITICAL: Application service rollback failed"
         fi
-
-        if nginx -t && systemctl reload nginx; then
-            echo "Previous Nginx configuration restored"
-        else
-            echo "CRITICAL: Nginx rollback failed"
-        fi
     fi
 
     echo "Rollback attempted"
@@ -281,16 +273,12 @@ rollback() {
 trap rollback ERR INT TERM
 
 # Update Nginx configuration
-echo "Updating Nginx..."
+echo "Checking Nginx configuration..."
 
 ACTIVATED=1
 
-install -m 644 -o root -g root \
-    "$SOURCE/deploy/viikko5.conf" "$NGINX"
-
-install -m 644 -o root -g root \
-    "$SOURCE/deploy/viikko5-limits.conf" "$LIMITS"
-
+# Existing Nginx configuration is already correct
+# Keep it unchanged during application deployment
 nginx -t
 
 # Install systemd service
@@ -321,7 +309,6 @@ echo "Restarting application..."
 
 systemctl daemon-reload
 systemctl restart viikko5
-systemctl reload nginx
 
 # Verify deployment
 echo "Checking application health..."
