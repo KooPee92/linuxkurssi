@@ -62,6 +62,31 @@ Tested automatic backups, file restoration and server reboot.
 
 **Files:** [Week 4](week4/)
 
+## Week 5 – Automatic Deployment and AI Chatbot
+
+Created an AI chatbot running on my own Ubuntu Linux server.
+
+The application uses Flask, Gunicorn, Nginx, Ollama and the
+Gemma 3 4B language model.
+
+MariaDB stores the conversation history.
+
+Configured automatic deployment using GitHub Actions,
+Tailscale, SSH and systemd.
+
+Each deployment runs automated Python tests and code checks
+before transferring and publishing the application.
+
+Implemented a health endpoint to verify successful deployments.
+
+Tested application version rollback and restoration.
+
+**Status:** Completed.
+
+**Website:** http://195.148.23.48/viikko5/
+
+**Files:** [Week 5](week5/)
+
 ## Version Control
 
 I use Git and GitHub to track the development of my assignments.
