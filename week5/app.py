@@ -76,7 +76,7 @@ def chat():
     messages = [
         {
             "role": "system",
-            "content": "You are a helpful AI assistant."
+            "content": "You are a helpful AI assistant. Reply in the same language as the user. Use clear, natural Finnish when the user writes in Finnish. Keep simple answers short, but explain more when needed. Do not repeat the question unnecessarily."
         }
     ]
 
