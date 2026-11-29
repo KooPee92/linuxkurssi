@@ -93,3 +93,14 @@ jobs:
             -o IdentitiesOnly=yes \
             week5deploy@100.74.37.27 \
             "test -f /var/lib/viikko5-deploy/staging/$DEPLOY_SHA/week5/app.py && echo 'Application transfer successful'"
+
+      - name: Trigger production deployment
+        env:
+          DEPLOY_SHA: ${{ github.sha }}
+        run: |
+          ssh \
+            -i ~/.ssh/id_ed25519 \
+            -o StrictHostKeyChecking=yes \
+            -o IdentitiesOnly=yes \
+            week5deploy@100.74.37.27 \
+            "sudo -n /usr/local/sbin/viikko5-trigger $DEPLOY_SHA"
