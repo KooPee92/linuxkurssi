@@ -155,3 +155,26 @@ h2 {
         max-width: 90%;
     }
 }
+
+/* Technical documentation */
+
+.card h3 {
+    color: #7dd3fc;
+    margin-top: 28px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #334155;
+}
+
+.card p {
+    margin-bottom: 16px;
+}
+
+.card a {
+    color: #7dd3fc;
+    overflow-wrap: anywhere;
+}
+
+.card a:hover {
+    color: #bae6fd;
+}

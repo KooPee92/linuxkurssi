@@ -75,14 +75,110 @@
             <h2>Project Information</h2>
 
             <p>
-                The application uses Flask, Gunicorn,
-                Ollama and MariaDB.
+                This project is a self-hosted AI chatbot running on
+                an Ubuntu 26.04 LTS server in CSC cPouta.
             </p>
 
             <p>
-                The language model runs locally on this server.
-                Conversation history is loaded from MariaDB
-                when the page is refreshed.
+                Flask and Gunicorn provide the application,
+                Nginx acts as a reverse proxy, Ollama runs the
+                Gemma 3 4B language model, and MariaDB stores
+                the conversation history.
+            </p>
+
+            <h3>CI/CD Pipeline</h3>
+
+            <p>
+                The application is stored in a public GitHub
+                repository. GitHub Actions automatically runs
+                Python tests and Ruff code checks when the
+                Week 5 application or deployment workflow changes.
+            </p>
+
+            <p>
+                After successful tests, GitHub Actions connects
+                to the server through Tailscale and SSH.
+                Application files are transferred to a staging
+                directory, verified, and deployed using systemd.
+                The deployment is accepted only after a
+                successful application health check.
+            </p>
+
+            <h3>Security and Permissions</h3>
+
+            <p>
+                The deployment uses a separate week5deploy user
+                with restricted sudo permissions.
+                The application runs as the unprivileged
+                week5app user. Deployment files are prepared
+                using a separate week5build user.
+            </p>
+
+            <p>
+                SSH key authentication and Tailscale protect
+                deployment access. Application files are owned
+                by root, and database credentials are stored
+                outside the GitHub repository.
+            </p>
+
+            <h3>Database and Services</h3>
+
+            <p>
+                MariaDB stores user and assistant messages.
+                Flask retrieves conversation history using
+                the chat session identifier.
+            </p>
+
+            <p>
+                Systemd manages the application service.
+                Gunicorn listens on localhost, while Nginx
+                makes the chatbot available through
+                the /viikko5/ URL.
+            </p>
+
+            <h3>Testing and Rollback</h3>
+
+            <p>
+                Automated tests run in GitHub Actions before
+                deployment. The /viikko5/health endpoint
+                reports the currently deployed Git commit.
+            </p>
+
+            <p>
+                Application releases are stored in separate
+                directories. A manual rollback to an earlier
+                release and restoration of the latest release
+                have been tested successfully.
+            </p>
+
+            <p>
+                Deployment scripts include a rollback procedure
+                for failed deployments. Automatic rollback
+                during a failed deployment has not been
+                separately tested.
+            </p>
+
+            <h3>Server Resources and AI Model</h3>
+
+            <p>
+                The server has 4 virtual CPU cores,
+                7.6 GiB RAM, and approximately 77 GB
+                of disk space.
+            </p>
+
+            <p>
+                Several local language models were tested.
+                Gemma 3 4B was selected because it produced
+                clearer Finnish responses, although its
+                CPU-based inference is relatively slow.
+            </p>
+
+            <h3>Project Links</h3>
+
+            <p>
+                <a href="https://github.com/KooPee92/linuxkurssi">
+                    GitHub Repository
+                </a>
             </p>
         </section>
 
