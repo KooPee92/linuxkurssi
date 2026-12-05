@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18251a">
+  <meta name="description" content="TheShire — a peaceful place to begin your search across the web.">
+  <title>TheShire | Palantír Search</title>
+  <link rel="stylesheet" href="/TheShire/style.css">
+</head>
+<body>
+  <main class="shire-page">
+    <header class="hero-heading">
+      <p class="eyebrow">WELCOME TO MIDDLE-EARTH</p>
+      <h1>TheShire</h1>
+      <p class="subtitle">A peaceful place to begin your journey.</p>
+    </header>
+
+    <section class="search-card" aria-labelledby="palantir-title">
+      <h2 id="palantir-title">Palantír</h2>
+      <p class="search-description">The seeing stone reveals what lies beyond the hills of the Shire.</p>
+      <form class="search-form" action="/salainenhakukone/search" method="get" role="search">
+        <label class="visually-hidden" for="search-query">Search the web</label>
+        <input id="search-query" type="search" name="q" placeholder="What do you seek, traveler?" required autocomplete="off">
+        <button type="submit">Gaze into the Palantír <span aria-hidden="true">&#10022;</span></button>
+      </form>
+      <p class="quote">“Not all those who wander are lost.”</p>
+    </section>
+
+    <footer class="site-footer">
+      <span>TheShire Search Engine · Powered by SearXNG</span>
+      <a href="/salainenhakukone/">Enter the Palantír directly</a>
+    </footer>
+  </main>
+</body>
+</html>

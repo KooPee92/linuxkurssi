@@ -1,0 +1,313 @@
+:root {
+  color-scheme: dark;
+  --gold: #f5d992;
+  --cream: #fff1ca;
+  --deep-green: #102b1c;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: #14281e;
+  background-image:
+    linear-gradient(180deg, rgba(10, 20, 15, .55) 0%, rgba(10, 20, 15, .06) 34%, rgba(6, 14, 11, .13) 53%, rgba(7, 16, 11, .65) 100%),
+    url("/TheShire/images/theshire-landscape.webp");
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+}
+
+.shire-page {
+  width: min(100%, 1100px);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: clamp(26px, 5vh, 58px) 24px 23px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-heading {
+  padding: 8px 26px 15px;
+  border-radius: 22px;
+  text-shadow: 0 3px 14px #000, 0 1px 5px #000;
+}
+.eyebrow {
+  margin: 0;
+  font-size: clamp(10px, 1.2vw, 14px);
+  font-weight: bold;
+  letter-spacing: .33em;
+  color: #ffe8ad;
+}
+h1 {
+  margin: 6px 0 0;
+  font-size: clamp(62px, 9.5vw, 112px);
+  line-height: 1.02;
+  letter-spacing: .015em;
+  font-weight: normal;
+  color: var(--gold);
+  text-shadow: 0 3px 2px #4e2913, 0 7px 22px #000, 0 0 36px #f4c96855;
+}
+.subtitle {
+  margin: 12px 0 0;
+  font-size: clamp(16px, 2vw, 21px);
+  font-style: italic;
+  color: #fff1cf;
+}
+
+.search-card {
+  width: min(100%, 650px);
+  margin-top: auto;
+  padding: 20px clamp(18px, 4vw, 38px) 14px;
+  border: 1px solid rgba(246, 209, 137, .45);
+  border-radius: 22px;
+  background: linear-gradient(140deg, rgba(12, 31, 22, .89), rgba(11, 24, 21, .86));
+  box-shadow: 0 15px 44px #0008, inset 0 1px 0 #fff2;
+  backdrop-filter: blur(7px);
+}
+h2 {
+  margin: 0 0 4px;
+  font-size: clamp(29px, 4vw, 41px);
+  font-weight: normal;
+  color: var(--gold);
+  letter-spacing: .05em;
+  text-shadow: 0 3px 11px #000;
+}
+.search-description {
+  margin: 0 auto 17px;
+  font-size: clamp(13px, 1.7vw, 17px);
+  line-height: 1.45;
+  font-style: italic;
+}
+.search-form { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.search-form input {
+  width: 100%;
+  min-height: 51px;
+  padding: 12px 17px;
+  border: 2px solid #bc894e;
+  border-radius: 9px;
+  background: #fff0c8;
+  color: #2a251b;
+  box-shadow: inset 0 1px 7px #b6946659;
+  font: 17px Georgia, "Times New Roman", serif;
+}
+.search-form input::placeholder { color: #79664c; }
+.search-form input:focus-visible, .search-form button:focus-visible, .site-footer a:focus-visible {
+  outline: 3px solid #ffe4a0;
+  outline-offset: 3px;
+}
+.search-form button {
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 2px solid #f1c778;
+  border-radius: 8px;
+  background: linear-gradient(#21432c, #102719);
+  color: #ffe5a7;
+  box-shadow: 0 5px 13px #0008, inset 0 1px 0 #ffffff30;
+  cursor: pointer;
+  font: bold clamp(15px, 1.8vw, 19px) Georgia, "Times New Roman", serif;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.search-form button:hover { transform: translateY(-2px); background: linear-gradient(#315d3b, #163520); box-shadow: 0 7px 20px #000a, 0 0 16px #f8d68b55; }
+.search-form button span { margin-left: 5px; }
+.quote { margin: 15px 0 0; color: #ffe2aa; font-style: italic; font-size: 15px; }
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #fff0ca;
+  text-shadow: 0 2px 6px #000, 0 0 5px #000;
+}
+.site-footer a { color: #ffde8d; text-underline-offset: 3px; }
+.site-footer a:hover { color: #fff7db; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  body { background-attachment: scroll; background-position: 50% center; }
+  .shire-page { padding: 20px 14px 18px; }
+  .hero-heading { padding: 10px 4px; }
+  .eyebrow { letter-spacing: .16em; }
+  h1 { font-size: clamp(46px, 14vw, 75px); }
+  .search-card { padding: 19px 16px 16px; }
+  .search-form button { width: 100%; }
+}
+@media (max-height: 680px) and (min-width: 651px) {
+  .shire-page { padding-top: 14px; }
+  h1 { font-size: 64px; }
+  .search-card { padding-top: 11px; }
+  .search-description { margin-bottom: 10px; }
+  .quote { margin-top: 8px; }
+  .site-footer { margin-top: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-form button { transition: none; }
+}
+
+/* ==================================================
+   TheShire - Golden title and search refinements
+   ================================================== */
+
+/* Golden lettering with an elegant engraved outline */
+h1 {
+    color: #ffe3a0;
+    -webkit-text-stroke: 0.8px #98601f;
+    text-shadow:
+        0 1px 0 #fff0bc,
+        0 2px 0 #ad762d,
+        0 4px 2px #51300e,
+        0 7px 12px rgba(0, 0, 0, 0.8),
+        0 0 24px rgba(255, 195, 79, 0.55);
+}
+
+/* Larger, slightly transparent Palantir search panel */
+.search-card {
+    width: min(94vw, 540px);
+    padding: 25px 28px;
+    background: rgba(8, 29, 21, 0.78);
+    border: 1px solid rgba(238, 194, 109, 0.7);
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.55),
+        0 0 22px rgba(223, 172, 81, 0.18);
+    backdrop-filter: blur(7px);
+}
+
+/* Larger search field */
+.search-form input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    font-size: 16px;
+}
+
+/* More prominent search button */
+.search-form button {
+    min-height: 46px;
+    padding: 12px 24px;
+    font-size: 15px;
+}
+
+/* Mobile refinements */
+@media (max-width: 650px) {
+    .search-card {
+        width: min(94vw, 540px);
+        padding: 20px 16px;
+    }
+
+    h1 {
+        -webkit-text-stroke: 0.5px #98601f;
+    }
+}
+
+
+/* ==================================================
+   TheShire - Polished enchanted gold title
+   ================================================== */
+
+h1 {
+    /* Metallic gold with bright sunlight reflections */
+    background: linear-gradient(
+        115deg,
+        #79501d 0%,
+        #d49b3f 12%,
+        #fff4bd 25%,
+        #f8d77d 36%,
+        #b87522 48%,
+        #ffe8a0 60%,
+        #fff9db 68%,
+        #d69a37 82%,
+        #80501b 100%
+    );
+
+    background-size: 220% 100%;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    -webkit-text-stroke: 0.7px #80521e;
+
+    text-shadow:
+        0 2px 2px rgba(55, 30, 8, 0.5),
+        0 5px 12px rgba(0, 0, 0, 0.65);
+
+    filter: drop-shadow(0 0 9px rgba(255, 207, 97, 0.5));
+
+    animation: goldenShimmer 9s ease-in-out infinite alternate;
+}
+
+@keyframes goldenShimmer {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    h1 {
+        animation: none;
+    }
+}
+
+
+/* ==================================================
+   TheShire - Brilliant royal gold title
+   ================================================== */
+
+h1 {
+    background: linear-gradient(
+        110deg,
+        #ffe59a 0%,
+        #fff9db 15%,
+        #fffef0 25%,
+        #ffdf82 40%,
+        #fff4bf 55%,
+        #ffffff 65%,
+        #ffe6a0 78%,
+        #fff5cb 100%
+    );
+
+    background-size: 200% 100%;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    /* Fine golden outline */
+    -webkit-text-stroke: 0.8px #b77c28;
+
+    /* Elegant depth and sunlight glow */
+    text-shadow: none;
+
+    filter:
+        drop-shadow(0 2px 1px #704116)
+        drop-shadow(0 5px 5px rgba(0, 0, 0, 0.7))
+        drop-shadow(0 0 12px rgba(255, 215, 120, 0.65));
+
+    animation: goldenShimmer 9s ease-in-out infinite alternate;
+}
+
