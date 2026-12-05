@@ -1,0 +1,279 @@
+/* =========================================
+   Week 6 - Palantir Search Results Theme
+   TheShire inspired design
+   ========================================= */
+
+/* Main colors */
+:root {
+    --shire-green: #10291e;
+    --shire-dark: #081b14;
+    --shire-card: #173527;
+    --shire-gold: #f0cd80;
+    --shire-gold-light: #fff0bc;
+    --shire-text: #f2e8cf;
+}
+
+/* Background */
+html,
+body {
+    background: linear-gradient(
+        135deg,
+        #081b14 0%,
+        #143b2a 50%,
+        #071811 100%
+    ) fixed !important;
+
+    color: var(--shire-text) !important;
+}
+
+/* Search header */
+#search_header,
+#search_header_wrap,
+header {
+    background-color: #0c241a !important;
+    border-bottom-color: #a78343 !important;
+}
+
+/* Search field */
+input[type="search"],
+input[name="q"],
+#q {
+    background: #fff0ce !important;
+    color: #382714 !important;
+    border: 1px solid #d5ac62 !important;
+    border-radius: 9px !important;
+}
+
+/* Search results */
+.result,
+article.result {
+    background: rgba(15, 44, 31, 0.88) !important;
+
+    border: 1px solid rgba(212, 169, 91, 0.35);
+    border-radius: 12px;
+
+    padding: 18px;
+    margin-bottom: 15px;
+
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.22);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Result hover */
+.result:hover {
+    border-color: rgba(255, 216, 139, 0.8);
+
+    box-shadow:
+        0 6px 24px rgba(0, 0, 0, 0.35),
+        0 0 12px rgba(235, 190, 105, 0.13);
+}
+
+/* Gold result titles */
+.result h3,
+.result h3 a,
+.result .result_header a,
+.result a.url_header {
+    color: var(--shire-gold) !important;
+}
+
+/* Result links */
+.result a:hover,
+.result h3 a:hover {
+    color: var(--shire-gold-light) !important;
+}
+
+/* Result text */
+.result p,
+.result .content,
+.result .url_wrapper {
+    color: #e8dfcb !important;
+}
+
+/* General links */
+a {
+    transition: color 0.2s ease;
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #ffe6a1 !important;
+    outline-offset: 3px;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .result,
+    article.result {
+        padding: 12px;
+        border-radius: 9px;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .result,
+    a {
+        transition: none;
+    }
+}
+
+/* =========================================
+   Palantir - Centered search results
+   ========================================= */
+
+/* Center the main search results area */
+#main_results,
+#results {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Center the results and sidebar as a group */
+#main {
+    max-width: 1200px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Keep individual results easy to read */
+.result {
+    text-align: left;
+}
+
+
+/* =========================================
+   Palantir - Wide centered search results
+   ========================================= */
+
+@media screen and (min-width: 1200px) {
+
+    /* Main results container */
+    body.results_endpoint #main_results #results:not(.only_template_images) {
+        display: block !important;
+        position: relative;
+        width: min(1180px, calc(100% - 40px)) !important;
+        max-width: 1180px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Center the actual result list */
+    body.results_endpoint #main_results #urls {
+        width: 750px !important;
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Make each result card use the full width */
+    body.results_endpoint #urls .result {
+        width: 100% !important;
+        max-width: none !important;
+        box-sizing: border-box;
+    }
+
+    /* Keep the information sidebar on the right */
+    body.results_endpoint #results #sidebar {
+        position: absolute !important;
+        top: 0;
+        right: 0;
+        width: 190px;
+        max-width: 190px;
+    }
+}
+
+
+/* =========================================
+   Palantir - Lorien Leaf Decoration
+   ========================================= */
+
+/* Decorative leaf in the right background */
+body.results_endpoint::after {
+    content: "";
+    position: fixed;
+
+    top: 210px;
+    right: 3%;
+
+    width: clamp(220px, 24vw, 350px);
+    height: 440px;
+
+    background-image:
+        url("/TheShire/images/lorien-leaf.png");
+
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center top;
+
+    opacity: 0.92;
+
+    filter:
+        drop-shadow(0 0 12px rgba(110, 220, 145, 0.25))
+        drop-shadow(0 0 25px rgba(52, 150, 95, 0.20));
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Keep the search interface above the decoration */
+body.results_endpoint #main_results {
+    position: relative;
+    z-index: 1;
+}
+
+/* Smaller screens: hide the decoration */
+@media (max-width: 1200px) {
+    body.results_endpoint::after {
+        display: none;
+    }
+}
+
+
+/* =========================================
+   Palantir - Enchanted Lorien leaf background
+   ========================================= */
+
+/* The leaf belongs to the page, not the viewport */
+body.results_endpoint::after {
+    position: absolute !important;
+
+    /* Leaf in front, magical green light behind */
+    background-image:
+        url("/TheShire/images/lorien-leaf.png"),
+        radial-gradient(
+            ellipse at 50% 42%,
+            rgba(96, 196, 125, 0.30) 0%,
+            rgba(44, 135, 85, 0.24) 28%,
+            rgba(17, 91, 56, 0.13) 55%,
+            transparent 76%
+        );
+
+    background-size:
+        contain,
+        100% 100%;
+
+    background-repeat: no-repeat;
+
+    background-position:
+        center top,
+        center;
+
+    opacity: 0.96;
+
+    filter:
+        drop-shadow(0 0 8px rgba(181, 255, 195, 0.26))
+        drop-shadow(0 0 25px rgba(48, 168, 92, 0.28));
+}
+
+/* Keep the decoration away from narrow layouts */
+@media (max-width: 1200px) {
+    body.results_endpoint::after {
+        display: none;
+    }
+}
+
