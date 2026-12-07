@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Christmas Edition | CSC Virtual Host</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            font-family: Georgia, serif;
+            color: #f9edce;
+            background:
+                radial-gradient(ellipse at 50% 35%, #244b34, transparent 65%),
+                linear-gradient(145deg, #071b13, #102d20 60%, #06150f);
+        }
+
+        .card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 760px;
+            padding: 55px 45px;
+            text-align: center;
+            background: rgba(5, 25, 16, 0.88);
+            border: 2px solid #c9a45b;
+            border-radius: 22px;
+            box-shadow:
+                0 0 50px rgba(212, 171, 83, 0.13),
+                0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .decoration {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .eyebrow {
+            color: #d3b675;
+            letter-spacing: 4px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 58px);
+            color: #f4d38b;
+            margin: 15px 0;
+            text-shadow: 0 0 25px rgba(244, 211, 139, 0.25);
+        }
+
+        h2 {
+            color: #d64d4d;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .divider {
+            width: 65%;
+            height: 1px;
+            margin: 30px auto;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #c9a45b,
+                transparent
+            );
+        }
+
+        .info {
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 2;
+            color: #e4dcc7;
+        }
+
+        .status {
+            color: #9cdda8;
+            font-weight: bold;
+        }
+
+        .hostname {
+            color: #f4d38b;
+            overflow-wrap: anywhere;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 28px;
+            color: #f5dfac;
+            background: #7d2428;
+            border: 1px solid #d5ad63;
+            border-radius: 10px;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #a63339;
+            box-shadow: 0 0 20px rgba(213, 173, 99, 0.3);
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -30px;
+            color: white;
+            opacity: 0.75;
+            pointer-events: none;
+            animation: snowfall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes snowfall {
+            from {
+                transform: translateY(-30px) rotate(0deg);
+            }
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 35px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake {
+                animation: none;
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="snow"></div>
+
+    <main class="card">
+        <div class="decoration">🎄</div>
+
+        <p class="eyebrow">LINUX ADMINISTRATOR COURSE</p>
+
+        <h1>Merry Christmas!</h1>
+        <h2>CSC Virtual Host</h2>
+
+        <div class="divider"></div>
+
+        <div class="info">
+            <p class="status">✦ HTTP Virtual Host is Running ✦</p>
+
+            <p>
+                Server name:<br>
+                <strong class="hostname">
+                    fip-195-148-23-48.kaj.poutavm.fi
+                </strong>
+            </p>
+
+            <p>
+                Web server: Nginx<br>
+                Platform: CSC cPouta<br>
+                Protocol: HTTP
+            </p>
+
+            <p>
+                A festive demonstration of<br>
+                name-based virtual hosting.
+            </p>
+        </div>
+
+        <div class="divider"></div>
+
+        <a class="button" href="http://195.148.23.48/viikko6/">
+            🎁 Week 6 Documentation
+        </a>
+    </main>
+
+    <script>
+        const snow = document.getElementById("snow");
+
+        for (let i = 0; i < 45; i++) {
+            const flake = document.createElement("span");
+            flake.className = "snowflake";
+            flake.textContent = "❄";
+            flake.style.left = Math.random() * 100 + "vw";
+            flake.style.fontSize = (8 + Math.random() * 14) + "px";
+            flake.style.animationDuration = (7 + Math.random() * 12) + "s";
+            flake.style.animationDelay = (-Math.random() * 20) + "s";
+            snow.appendChild(flake);
+        }
+    </script>
+</body>
+</html>
