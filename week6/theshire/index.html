@@ -6,7 +6,10 @@
   <meta name="theme-color" content="#18251a">
   <meta name="description" content="TheShire — a peaceful place to begin your search across the web.">
   <title>TheShire | Palantír Search</title>
-  <link rel="stylesheet" href="/TheShire/style.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/TheShire/style.css?v=4">
 </head>
 <body>
   <main class="shire-page">
@@ -21,7 +24,10 @@
       <p class="search-description">The seeing stone reveals what lies beyond the hills of the Shire.</p>
       <form class="search-form" action="/salainenhakukone/search" method="get" role="search">
         <label class="visually-hidden" for="search-query">Search the web</label>
-        <input id="search-query" type="search" name="q" placeholder="What do you seek, traveler?" required autocomplete="off">
+        <div class="parchment-search">
+          <span class="search-icon" aria-hidden="true">&#9906;</span>
+          <input id="search-query" type="search" name="q" placeholder="What do you seek, traveler?" required autocomplete="off">
+        </div>
         <button type="submit">Gaze into the Palantír <span aria-hidden="true">&#10022;</span></button>
       </form>
       <p class="quote">“Not all those who wander are lost.”</p>

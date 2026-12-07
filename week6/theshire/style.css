@@ -493,3 +493,466 @@ body .palantir-transition {
     animation-duration: 0.4s;
 }
 
+
+/* ==================================================
+   TheShire - Middle-earth typography and parchment
+   ================================================== */
+
+.hero-heading {
+    position: relative;
+    padding-bottom: 30px;
+}
+
+.eyebrow {
+    font-family: "Cinzel Decorative", Georgia, serif;
+    font-size: clamp(12px, 1.35vw, 17px);
+    font-weight: 700;
+    letter-spacing: 0.19em;
+    color: #ffe6aa;
+    text-shadow: 0 2px 8px #000;
+}
+
+.hero-heading h1 {
+    font-family: "Cinzel Decorative", Georgia, serif;
+    font-size: clamp(58px, 8.5vw, 112px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+}
+
+/* Delicate golden ornament below the title */
+.hero-heading::after {
+    content: "────── ❧ ✦ ❧ ──────";
+    display: block;
+    margin-top: 2px;
+    color: #efc46d;
+    font-family: Georgia, serif;
+    font-size: clamp(13px, 2vw, 21px);
+    letter-spacing: 0.1em;
+    text-shadow:
+        0 2px 5px #000,
+        0 0 12px rgba(255, 207, 100, 0.65);
+}
+
+.subtitle {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(21px, 2.5vw, 29px);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #fff0c7;
+}
+
+/* Palantir title */
+.search-card h2 {
+    font-family: "Cinzel Decorative", Georgia, serif;
+    font-weight: 700;
+    color: #f9d991;
+    text-shadow:
+        0 2px 3px #241306,
+        0 0 15px rgba(255, 213, 125, 0.35);
+}
+
+.search-description,
+.quote {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(17px, 1.8vw, 21px);
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* Parchment-inspired search field */
+.search-form input {
+    min-height: 55px;
+    padding: 12px 20px;
+    border: 2px solid #b77c32;
+    border-radius: 12px;
+    background:
+        linear-gradient(180deg, #fff4d8, #f3d9a1);
+    color: #342516;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 23px;
+    font-weight: 600;
+    box-shadow:
+        inset 0 2px 7px rgba(112, 67, 25, 0.15),
+        0 0 0 1px rgba(255, 225, 156, 0.35),
+        0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.search-form input::placeholder {
+    color: #806344;
+}
+
+/* Ornate gold-edged search button */
+.search-form button {
+    min-height: 53px;
+    padding: 10px 32px;
+    border: 2px solid #e8b65b;
+    border-radius: 12px;
+    background:
+        linear-gradient(180deg, #315335, #112c1c 75%);
+    color: #ffe4a0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(19px, 2vw, 24px);
+    font-weight: 700;
+    box-shadow:
+        inset 0 0 0 2px #12301e,
+        inset 0 0 0 3px rgba(246, 202, 111, 0.55),
+        0 6px 15px rgba(0, 0, 0, 0.5),
+        0 0 14px rgba(240, 189, 89, 0.2);
+}
+
+.search-form button:hover {
+    background: linear-gradient(180deg, #426b42, #183c26);
+    box-shadow:
+        inset 0 0 0 2px #12301e,
+        inset 0 0 0 3px #eac578,
+        0 7px 22px rgba(0, 0, 0, 0.55),
+        0 0 20px rgba(255, 207, 110, 0.4);
+}
+
+@media (max-width: 650px) {
+    .hero-heading h1 {
+        font-size: clamp(43px, 11vw, 70px);
+    }
+
+    .hero-heading::after {
+        font-size: 12px;
+    }
+
+    .search-form input {
+        font-size: 19px;
+    }
+}
+
+
+/* ==================================================
+   TheShire - Ornate parchment search bar
+   ================================================== */
+
+.parchment-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 60px;
+    padding: 5px 12px;
+    border: 2px solid #9a5d24;
+    border-radius: 24px 12px 24px 12px;
+    background:
+        linear-gradient(
+            180deg,
+            #d6a45e 0%,
+            #fff2c9 12%,
+            #fff3d4 45%,
+            #efd49d 85%,
+            #b67a38 100%
+        );
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 242, 195, 0.75),
+        inset 0 3px 8px rgba(102, 57, 19, 0.22),
+        0 4px 12px rgba(0, 0, 0, 0.45),
+        0 0 12px rgba(233, 178, 76, 0.3);
+}
+
+.parchment-search::before,
+.parchment-search::after {
+    content: "❧";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9c652a;
+    font-size: 19px;
+    pointer-events: none;
+}
+
+.parchment-search::before {
+    left: 6px;
+}
+
+.parchment-search::after {
+    right: 6px;
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.search-icon {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    margin-left: 20px;
+    color: #593919;
+    font-size: 30px;
+    line-height: 1;
+}
+
+.parchment-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+    color: #382818;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 24px;
+}
+
+.parchment-search input:focus,
+.parchment-search input:focus-visible {
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+
+.parchment-search:focus-within {
+    outline: 2px solid #ffe4a0;
+    outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+    .parchment-search {
+        min-height: 55px;
+    }
+
+    .parchment-search input {
+        font-size: 19px;
+    }
+}
+
+
+/* ==================================================
+   TheShire - Ornate golden search button
+   ================================================== */
+
+.search-form button {
+    position: relative;
+    isolation: isolate;
+    min-width: 290px;
+    min-height: 56px;
+    padding: 10px 32px;
+    border: 0;
+    border-radius: 0;
+    color: #ffe6aa;
+    background: linear-gradient(135deg, #a7661f, #ffe2a0 35%, #b4782c 65%, #f6cc73);
+    clip-path: polygon(
+        15px 0,
+        calc(100% - 15px) 0,
+        100% 15px,
+        100% calc(100% - 15px),
+        calc(100% - 15px) 100%,
+        15px 100%,
+        0 calc(100% - 15px),
+        0 15px
+    );
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    text-shadow: 0 2px 3px #000;
+    cursor: pointer;
+    transition: filter .2s ease, transform .2s ease;
+}
+
+/* Dark green interior creates the gold border */
+.search-form button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 3px;
+    background: linear-gradient(180deg, #26492e, #0d2517);
+    clip-path: polygon(
+        13px 0,
+        calc(100% - 13px) 0,
+        100% 13px,
+        100% calc(100% - 13px),
+        calc(100% - 13px) 100%,
+        13px 100%,
+        0 calc(100% - 13px),
+        0 13px
+    );
+}
+
+/* Gold corner ornaments */
+.search-form button::after {
+    content: "✦";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ffd57d;
+    font-size: 16px;
+    text-shadow: 0 0 7px #ffcf69;
+}
+
+.search-form button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.16) drop-shadow(0 0 8px rgba(255, 201, 91, .65));
+}
+
+.search-form button:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 650px) {
+    .search-form button {
+        min-width: 0;
+        width: 100%;
+        font-size: 21px;
+    }
+}
+
+
+/* Hide the duplicate star inside the search button */
+.search-form button span {
+    display: none;
+}
+
+
+/* Center the search text and placeholder */
+.parchment-search input {
+    text-align: center;
+}
+
+
+/* ==================================================
+   TheShire - Bilbo's antique magnifying glass
+   ================================================== */
+
+.parchment-search {
+    position: relative;
+}
+
+/* Place the magnifying glass closer to the search text */
+.search-icon {
+    position: absolute;
+    z-index: 2;
+    left: 18%;
+    top: 50%;
+    transform: translateY(-65%) rotate(-35deg);
+
+    width: 23px;
+    height: 23px;
+    margin: 0;
+
+    border: 3px solid #9a622c;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        rgba(255, 255, 255, 0.8),
+        rgba(207, 223, 207, 0.25) 55%,
+        rgba(122, 91, 48, 0.2)
+    );
+
+    box-shadow:
+        inset 0 0 0 1px #e6c17d,
+        0 1px 2px rgba(48, 27, 10, 0.5);
+
+    font-size: 0;
+    pointer-events: none;
+}
+
+/* Wooden handle with brass fittings */
+.search-icon::after {
+    content: "";
+    position: absolute;
+
+    width: 8px;
+    height: 22px;
+
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+
+    border: 1px solid #7d4a20;
+    border-radius: 2px 2px 5px 5px;
+
+    background: linear-gradient(
+        90deg,
+        #4d2915,
+        #98602c 40%,
+        #5c321a 100%
+    );
+
+    box-shadow:
+        inset 0 3px 0 #d9ab57,
+        1px 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Keep the placeholder centered */
+.parchment-search input {
+    text-align: center;
+}
+
+/* Mobile adjustment */
+@media (max-width: 650px) {
+    .search-icon {
+        left: 10%;
+        transform: translateY(-65%) rotate(-35deg) scale(0.85);
+    }
+}
+
+
+/* Smaller antique magnifying glass with better spacing */
+.search-icon {
+    left: 10%;
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+    transform: translateY(-65%) rotate(-35deg);
+}
+
+.search-icon::after {
+    width: 5px;
+    height: 14px;
+}
+
+@media (max-width: 650px) {
+    .search-icon {
+        left: 8%;
+        transform: translateY(-65%) rotate(-35deg);
+    }
+}
+
+
+/* Final positioning for the antique magnifying glass */
+.search-icon {
+    left: 13%;
+    transform: translateY(-80%) rotate(-35deg);
+}
+
+@media (max-width: 650px) {
+    .search-icon {
+        left: 11%;
+        transform: translateY(-80%) rotate(-35deg);
+    }
+}
+
+
+/* ==================================================
+   TheShire - Final parchment search icon placement
+   ================================================== */
+
+/* Remove the left decorative ornament */
+.parchment-search::before {
+    display: none;
+}
+
+/* Place the antique magnifying glass on the left */
+.search-icon {
+    left: 20px;
+    top: 50%;
+    transform: translateY(-80%) rotate(-35deg);
+}
+
+/* Mobile positioning */
+@media (max-width: 650px) {
+    .search-icon {
+        left: 18px;
+        transform: translateY(-80%) rotate(-35deg);
+    }
+}
+
