@@ -89,6 +89,42 @@ Tested application version rollback and restoration.
 
 **Technical Documentation:** [Week 5 README](week5/README.md)
 
+## Week 6 – Docker, SearXNG and Virtual Hosts
+
+Deployed the SearXNG metasearch engine using Docker.
+
+Configured Nginx as a reverse proxy to provide public access
+to the search engine at `/salainenhakukone/`.
+
+Created a custom Middle-earth inspired search homepage called
+TheShire, featuring an animated Palantir search experience.
+
+Published Docker container status and resource usage screenshots
+on the Week 6 documentation website and in this repository.
+
+Configured two name-based Nginx virtual hosts on the same
+CSC cPouta server:
+
+- University DNS name with HTTPS and a wildcard TLS certificate.
+- CSC DNS name with HTTP and a Christmas-themed website.
+
+Verified that both DNS names resolve to the server and that
+the websites are publicly accessible.
+
+**Status:** Completed.
+
+**Week 6 Documentation:** http://195.148.23.48/viikko6/
+
+**TheShire Homepage:** http://195.148.23.48/TheShire/
+
+**SearXNG Homepage:** http://195.148.23.48/salainenhakukone/
+
+**University HTTPS Server:** https://srv066.dyn.oulu.net/
+
+**CSC Christmas Server:** http://fip-195-148-23-48.kaj.poutavm.fi/
+
+**Files:** [Week 6](week6/)
+
 ## Version Control
 
 I use Git and GitHub to track the development of my assignments.
