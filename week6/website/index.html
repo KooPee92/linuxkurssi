@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 6 | Docker & SearXNG</title>
+    <link rel="stylesheet" href="/viikko6/style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <p class="eyebrow">LINUX ADMINISTRATOR COURSE</p>
+            <h1>Week 6</h1>
+            <p class="subtitle">Docker, SearXNG & Nginx Reverse Proxy</p>
+        </header>
+
+        <section class="card">
+            <h2>Project Overview</h2>
+            <p>
+                This week I installed Docker and deployed the SearXNG
+                metasearch engine inside a container. Nginx is configured
+                as a reverse proxy to provide public access to the search engine.
+            </p>
+            <p>
+                I also built a custom homepage called TheShire and styled
+                the search results with a Middle-earth inspired theme.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Docker Containers</h2>
+            <p>The following screenshot shows the running SearXNG container.</p>
+            <img src="/viikko6/images/docker-ps.png"
+                 alt="Docker ps command showing the running SearXNG container">
+            <p class="command">sudo docker ps</p>
+        </section>
+
+        <section class="card">
+            <h2>Docker Resource Usage</h2>
+            <p>The following screenshot shows CPU and memory usage.</p>
+            <img src="/viikko6/images/docker-stats.png"
+                 alt="Docker stats showing SearXNG resource usage">
+            <p class="command">sudo docker stats --no-stream</p>
+        </section>
+
+        <section class="card">
+            <h2>Project Links</h2>
+            <nav class="links">
+                <a href="/TheShire/">TheShire Homepage</a>
+                <a href="/salainenhakukone/">SearXNG Homepage</a>
+                <a href="https://github.com/KooPee92/linuxkurssi"
+                   target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                
+            </nav>
+        </section>
+
+        <footer>
+            <p>Week 6 – Linux Administrator Course</p>
+        </footer>
+    </main>
+</body>
+</html>
