@@ -277,3 +277,285 @@ body.results_endpoint::after {
     }
 }
 
+
+/* ==================================================
+   Palantir - Magical arrival from TheShire
+   ================================================== */
+
+/* Golden light covering the results during arrival */
+html.palantir-arriving::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at 50% 50%,
+        #fffef0 0%,
+        #fff3c2 18%,
+        #f7d480 40%,
+        #d49b43 65%,
+        #31593f 100%
+    );
+
+    animation: palantirReveal 1.2s ease-in-out forwards;
+}
+
+/* The light slowly reveals the search results */
+@keyframes palantirReveal {
+    0% {
+        opacity: 1;
+    }
+
+    30% {
+        opacity: 0.95;
+    }
+
+    65% {
+        opacity: 0.55;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Search result cards appear gently */
+html.palantir-arriving body.results_endpoint #urls .result {
+    animation: palantirResultAppear 0.85s ease-out both;
+}
+
+html.palantir-arriving body.results_endpoint #urls .result:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+html.palantir-arriving body.results_endpoint #urls .result:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+html.palantir-arriving body.results_endpoint #urls .result:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+@keyframes palantirResultAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html.palantir-arriving::after {
+        display: none;
+    }
+
+    html.palantir-arriving body.results_endpoint #urls .result {
+        animation: none;
+    }
+}
+
+
+/* ==================================================
+   Palantir - Smooth golden arrival overlay
+   ================================================== */
+
+.palantir-arrival-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    pointer-events: none;
+    opacity: 1;
+
+    background: radial-gradient(
+        ellipse at 50% 50%,
+        #fffef0 0%,
+        #fff3c2 18%,
+        #f7d480 40%,
+        #d49b43 65%,
+        #31593f 100%
+    );
+}
+
+/* The light reveals the search results */
+.palantir-arrival-overlay.palantir-arrival-active {
+    animation: palantirArrivalFade 1.6s ease-in-out forwards;
+}
+
+@keyframes palantirArrivalFade {
+    0% {
+        opacity: 1;
+    }
+
+    30% {
+        opacity: 0.95;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .palantir-arrival-overlay {
+        display: none;
+    }
+}
+
+
+/* ==================================================
+   Palantir - Seamless golden arrival
+   ================================================== */
+
+/* Cover results before the browser paints the page */
+html.palantir-pending::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    pointer-events: none;
+    opacity: 1;
+
+    background: radial-gradient(
+        ellipse at 50% 50%,
+        #fffef0 0%,
+        #fff3c2 18%,
+        #f7d480 40%,
+        #d49b43 65%,
+        #31593f 100%
+    );
+}
+
+/* Reveal the results only after the page is ready */
+html.palantir-pending.palantir-revealing::after {
+    animation: palantirSeamlessReveal 1.5s ease-in-out forwards;
+}
+
+@keyframes palantirSeamlessReveal {
+    0% {
+        opacity: 1;
+    }
+
+    30% {
+        opacity: 0.95;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.palantir-pending::after {
+        display: none;
+    }
+}
+
+
+/* ==================================================
+   Palantir - Smooth and faster search reveal
+   ================================================== */
+
+html.palantir-pending.palantir-revealing::after {
+    animation: palantirSmoothReveal 0.9s ease-out forwards;
+}
+
+@keyframes palantirSmoothReveal {
+    0% {
+        opacity: 1;
+    }
+
+    30% {
+        opacity: 0.65;
+    }
+
+    65% {
+        opacity: 0.20;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* Palantir - Faster cinematic reveal */
+
+html.palantir-pending.palantir-revealing::after {
+    animation: palantirFinalReveal 0.7s ease-out forwards;
+}
+
+@keyframes palantirFinalReveal {
+    0% {
+        opacity: 1;
+    }
+
+    35% {
+        opacity: 0.55;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   Palantir - Cinematic page transition
+   ========================================= */
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: shireFadeOut 0.7s ease-in-out both;
+}
+
+::view-transition-new(root) {
+    animation: shireFadeIn 0.7s ease-in-out both;
+}
+
+@keyframes shireFadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes shireFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 0.01ms;
+    }
+}
+
+
+/* Disable the old arrival overlay during transition testing */
+html.palantir-pending::after,
+html.palantir-arriving::after,
+.palantir-arrival-overlay {
+    display: none !important;
+}
+
+html.palantir-arriving body.results_endpoint #urls .result {
+    animation: none !important;
+}
+
+
+/* Faster cinematic page transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.4s;
+}
+
