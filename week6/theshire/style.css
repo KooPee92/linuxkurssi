@@ -956,3 +956,205 @@ body .palantir-transition {
     }
 }
 
+
+/* ==================================================
+   TheShire - Symmetrical golden ornament
+   ================================================== */
+
+.hero-heading::after {
+    display: none;
+}
+
+.shire-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 6px;
+    color: #efc46d;
+    font-family: Georgia, serif;
+    text-shadow: 0 2px 5px #000, 0 0 12px #ffcf64a6;
+}
+
+.ornament-left,
+.ornament-right {
+    display: inline-block;
+    font-size: 21px;
+}
+
+.ornament-right {
+    transform: scaleX(-1);
+}
+
+.ornament-center {
+    font-size: 15px;
+}
+
+.shire-ornament::before,
+.shire-ornament::after {
+    content: "";
+    width: 65px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #efc46d);
+}
+
+.shire-ornament::after {
+    transform: rotate(180deg);
+}
+
+
+/* Mirror the left ornament for a symmetrical design */
+.ornament-left {
+    transform: scaleX(-1);
+}
+
+
+/* Keep the right ornament in its original orientation */
+.ornament-right {
+    transform: none;
+}
+
+
+/* ==================================================
+   TheShire - Final golden ornament refinements
+   ================================================== */
+
+/* Slightly larger golden leaf ornaments */
+.ornament-left,
+.ornament-right {
+    font-size: 26px;
+}
+
+/* Slightly larger center star */
+.ornament-center {
+    font-size: 18px;
+}
+
+/* Longer golden decorative lines */
+.shire-ornament::before,
+.shire-ornament::after {
+    width: 95px;
+    height: 1px;
+}
+
+/* Keep the ornament balanced */
+.shire-ornament {
+    gap: 14px;
+}
+
+@media (max-width: 650px) {
+    .shire-ornament::before,
+    .shire-ornament::after {
+        width: 55px;
+    }
+
+    .ornament-left,
+    .ornament-right {
+        font-size: 22px;
+    }
+}
+
+
+/* ==================================================
+   TheShire - Enchanted golden ornament glow
+   ================================================== */
+
+/* Golden ornaments and star */
+.ornament-left,
+.ornament-right,
+.ornament-center {
+    color: #ffe4a0;
+    text-shadow:
+        0 1px 0 #fff6cf,
+        0 2px 2px #704116,
+        0 0 7px rgba(255, 202, 91, 0.65),
+        0 0 15px rgba(255, 190, 65, 0.35);
+
+    animation: ornamentGlow 4s ease-in-out infinite alternate;
+}
+
+/* Subtle golden glow for decorative lines */
+.shire-ornament::before,
+.shire-ornament::after {
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ae702b 20%,
+        #ffe5a0 55%,
+        #fff4ca 75%,
+        #b78135 100%
+    );
+
+    box-shadow:
+        0 0 5px rgba(255, 211, 121, 0.55),
+        0 0 10px rgba(255, 190, 71, 0.25);
+
+    animation: ornamentLineGlow 4s ease-in-out infinite alternate;
+}
+
+/* Gentle magical shimmer */
+@keyframes ornamentGlow {
+    0% {
+        filter: brightness(0.9);
+    }
+
+    100% {
+        filter:
+            brightness(1.25)
+            drop-shadow(0 0 5px rgba(255, 220, 137, 0.75));
+    }
+}
+
+@keyframes ornamentLineGlow {
+    0% {
+        opacity: 0.7;
+        filter: brightness(0.9);
+    }
+
+    100% {
+        opacity: 1;
+        filter: brightness(1.3);
+    }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    .ornament-left,
+    .ornament-right,
+    .ornament-center,
+    .shire-ornament::before,
+    .shire-ornament::after {
+        animation: none;
+    }
+}
+
+
+/* Clean and solid golden T without decorative curl */
+.hero-heading h1 .clean-t {
+    font-family: "Cinzel", Georgia, serif;
+}
+
+
+/* TheShire - Decorative T with refined left edge */
+.hero-heading h1 .clean-t {
+    font-family: "Cinzel Decorative", Georgia, serif;
+}
+
+
+/* TheShire - Hide the decorative curl on the first T */
+.hero-heading h1 .clean-t {
+    display: inline-block;
+    font-family: "Cinzel Decorative", Georgia, serif;
+    clip-path: inset(0 0 0 9%);
+}
+
+
+/* Final TheShire T - clean letter without clipping */
+.hero-heading h1 .clean-t {
+    display: inline;
+    font-family: "Cinzel", Georgia, serif;
+    clip-path: none;
+}
+
