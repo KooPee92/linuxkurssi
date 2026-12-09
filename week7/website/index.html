@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 7 | Linux Security</title>
+    <link rel="stylesheet" href="/viikko7/style.css">
+    <style>
+        .status {
+            display: inline-block;
+            margin: 8px 0;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            background: #254632;
+            color: #dcebcf;
+        }
+
+        .status.pending {
+            background: #4a3c22;
+            color: #ffe2a0;
+        }
+
+        .links {
+            margin-top: 18px;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header>
+            <p class="eyebrow">LINUX ADMINISTRATOR COURSE</p>
+            <h1>Week 7</h1>
+            <p class="subtitle">Linux Security & Vulnerability Research</p>
+        </header>
+
+        <section class="card">
+            <h2>Project Overview</h2>
+            <p>
+                This week focuses on Linux server security,
+                application confinement, firewall configuration
+                and vulnerability research.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Part A – AppArmor</h2>
+            <span class="status pending">In Progress</span>
+            <p>
+                Running an application in a restricted environment
+                using AppArmor and Linux file attributes.
+            </p>
+            <p>
+                Screenshots and documentation will be added
+                after completing the exercises.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Part B – nftables</h2>
+            <span class="status pending">In Progress</span>
+            <p>
+                Configuring and testing the Linux firewall
+                using nftables.
+            </p>
+            <p>
+                Screenshots and documentation will be added
+                after completing the exercises.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Part C – CISA Vulnerabilities</h2>
+            <span class="status">Completed</span>
+            <p>
+                Researching two actively exploited vulnerabilities
+                from the CISA Known Exploited Vulnerabilities catalog.
+            </p>
+            <nav class="links">
+                <a href="/viikko7/cisa/tehtava-c.html">
+                    View Part C
+                </a>
+            </nav>
+        </section>
+
+        <section class="card">
+            <h2>Part D – Node.js & Nginx Vulnerabilities</h2>
+            <span class="status">Completed</span>
+            <p>
+                Researching recent high-severity vulnerabilities
+                affecting Node.js and Nginx.
+            </p>
+            <nav class="links">
+                <a href="/viikko7/cisa/tehtava-d.html">
+                    View Part D
+                </a>
+            </nav>
+        </section>
+
+        <section class="card">
+            <h2>Project Links</h2>
+            <nav class="links">
+                <a href="https://github.com/KooPee92/linuxkurssi"
+                   target="_blank" rel="noopener noreferrer">
+                    View on GitHub
+                </a>
+            </nav>
+        </section>
+
+        <footer>
+            <p>Week 7 – Linux Administrator Course</p>
+        </footer>
+    </main>
+</body>
+</html>

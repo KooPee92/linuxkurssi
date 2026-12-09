@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Viikko 7 - Tehtävä C</title>
+    <link rel="stylesheet" href="/viikko7/style.css">
+<style>
+        .card a {
+            color: #f3d48c;
+            text-underline-offset: 3px;
+        }
+        .card a:hover {
+            color: #fff0c7;
+        }
+        .card strong {
+            color: #f3d48c;
+        }
+    </style>
+</head>
+<body>
+<main class="container">
+    <h1>Linux Administrator - Viikko 7</h1>
+    <h2>Tehtävä C - CISA-haavoittuvuudet</h2>
+
+    <p>
+        Valitsin CISA:n Known Exploited Vulnerabilities
+        -luettelosta kaksi aktiivisesti hyväksikäytettyä
+        tietoturvahaavoittuvuutta.
+    </p>
+
+    <section class="card">
+        <h2>1. CVE-2024-1709 - ConnectWise ScreenConnect</h2>
+
+        <p><strong>Millainen haavoittuvuus?</strong><br>
+        ScreenConnect-etähallintaohjelmistossa oli vakava
+        tunnistautumisen ohitukseen liittyvä haavoittuvuus.
+        Hyökkääjä saattoi päästä järjestelmään ilman normaalia
+        kirjautumista ja luoda itselleen ylläpitäjätunnuksen.
+        Tämä mahdollisti palvelimen hallinnan kaappaamisen.</p>
+
+        <p><strong>Milloin julkaistiin ja hyväksikäyttö havaittiin?</strong><br>
+        Haavoittuvuus ilmoitettiin valmistajalle 13.2.2024
+        ja julkistettiin 19.2.2024.
+        CISA lisäsi haavoittuvuuden aktiivisesti hyväksikäytettyjen
+        haavoittuvuuksien luetteloon 22.2.2024.</p>
+
+        <p><strong>Milloin korjaus tuli saataville?</strong><br>
+        Korjaus julkaistiin 19.2.2024.
+        Haavoittuvuus korjattiin ScreenConnect-versiossa 23.9.8.</p>
+
+        <p><strong>Lähteet:</strong><br>
+        <a href="https://www.connectwise.com/company/trust/security-bulletins/connectwise-screenconnect-23.9.8">
+        ConnectWise Security Bulletin</a><br>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-1709">
+        NVD - CVE-2024-1709</a></p>
+    </section>
+
+    <section class="card">
+        <h2>2. CVE-2024-3400 - Palo Alto PAN-OS</h2>
+
+        <p><strong>Millainen haavoittuvuus?</strong><br>
+        Palo Alto Networks -palomuurien PAN-OS-käyttöjärjestelmän
+        GlobalProtect-ominaisuudessa oli kriittinen haavoittuvuus.
+        Sen avulla hyökkääjä saattoi suorittaa komentoja
+        palomuurissa ilman kirjautumista.
+        Pahimmillaan hyökkääjä pystyi suorittamaan komentoja
+        pääkäyttäjän oikeuksilla.</p>
+
+        <p><strong>Milloin julkaistiin ja hyväksikäyttö havaittiin?</strong><br>
+        Haavoittuvuus julkaistiin 12.4.2024.
+        Sitä hyväksikäytettiin jo ennen julkistamista.
+        CISA lisäsi sen aktiivisesti hyväksikäytettyjen
+        haavoittuvuuksien luetteloon 12.4.2024.</p>
+
+        <p><strong>Milloin korjaus tuli saataville?</strong><br>
+        Ensimmäiset korjatut PAN-OS-versiot julkaistiin
+        14.4.2024. Korjauksia julkaistiin tämän jälkeen
+        myös muille ohjelmistoversioille.</p>
+
+        <p><strong>Lähteet:</strong><br>
+        <a href="https://security.paloaltonetworks.com/CVE-2024-3400">
+        Palo Alto Networks Security Advisory</a><br>
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3400">
+        NVD - CVE-2024-3400</a></p>
+    </section>
+</main>
+</body>
+</html>
