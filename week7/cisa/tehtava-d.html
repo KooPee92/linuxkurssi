@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Viikko 7 - Tehtävä D</title>
+    <link rel="stylesheet" href="/viikko7/style.css">
+
+    <style>
+        .card a {
+            color: #f3d48c;
+            text-underline-offset: 3px;
+        }
+
+        .card a:hover {
+            color: #fff0c7;
+        }
+
+        .card strong {
+            color: #f3d48c;
+        }
+    </style>
+</head>
+<body>
+<main class="container">
+
+    <h1>Linux Administrator - Viikko 7</h1>
+    <h2>Tehtävä D - Node.js ja Nginx</h2>
+
+    <p>
+        Valitsin kaksi alle kolme vuotta vanhaa tietoturvahaavoittuvuutta,
+        joiden CVSS-pistemäärä on yli 8.
+    </p>
+
+    <section class="card">
+        <h2>1. Node.js - CVE-2025-55130</h2>
+
+        <p><strong>Vakavuus: CVSS 3.1: 9.1 (NVD) - Kriittinen</strong></p>
+
+        <p>
+            Node.js:n Permission Model -ominaisuudessa oli haavoittuvuus,
+            jonka avulla ohjelma pystyi ohittamaan tiedostojen
+            käyttöoikeusrajoituksia symbolisten linkkien avulla.
+        </p>
+
+        <p>
+            Haavoittuvuus saattoi mahdollistaa pääsyn sellaisiin
+            tiedostoihin, joihin sovelluksella ei normaalisti
+            ollut oikeuksia. Tämän seurauksena hyökkääjä
+            saattoi päästä lukemaan luottamuksellisia tietoja.
+        </p>
+
+        <p><strong>Lähteet:</strong><br>
+            <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-55130"
+               target="_blank" rel="noopener noreferrer">
+                NVD - CVE-2025-55130
+            </a><br>
+
+            <a href="https://nodejs.org/en/blog/vulnerability/december-2025-security-releases"
+               target="_blank" rel="noopener noreferrer">
+                Node.js Security Releases
+            </a>
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>2. Nginx - CVE-2026-93479</h2>
+
+        <p><strong>Vakavuus: CVSS 4.0: 9.2 (F5) - Kriittinen</strong></p>
+
+        <p>
+            Nginx-verkkopalvelimessa oli puskuriylivuotohaavoittuvuus,
+            joka liittyi tiettyihin map-direktiivin ja säännöllisten
+            lausekkeiden käyttötilanteisiin.
+        </p>
+
+        <p>
+            Haavoittuvuutta hyödyntämällä etähyökkääjä saattoi
+            tietyissä olosuhteissa kaataa Nginx-palvelimen ja
+            aiheuttaa palvelunestotilanteen. Pahimmillaan
+            haavoittuvuus saattoi mahdollistaa myös
+            haitallisen koodin suorittamisen.
+        </p>
+
+        <p><strong>Lähteet:</strong><br>
+            <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93479"
+               target="_blank" rel="noopener noreferrer">
+                NVD - CVE-2026-93479
+            </a><br>
+
+            <a href="https://nginx.org/en/security_advisories.html"
+               target="_blank" rel="noopener noreferrer">
+                Nginx Security Advisories
+            </a>
+        </p>
+    </section>
+
+</main>
+</body>
+</html>
